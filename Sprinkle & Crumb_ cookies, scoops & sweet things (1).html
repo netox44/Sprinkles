@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sprinkle &amp; Crumb: cookies, scoops &amp; sweet things</title>
+<meta name="claude:search" content="A playful animated dessert shop website for cookies, ice cream and sweets. Scroll to watch a sundae build itself scoop by scoop, see a bitten cookie roll across the page, and browse a menu with a working cart. Pastel pink, mint and butter colours with a cute bouncy look, like a bakery or gelato shop landing page.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#fff1e0;--ink:#3a2118;--card:#fffaf2;--pink:#ff8fab;--mint:#7fdcb6;--butter:#ffd166;--choc:#5a3425;--red:#e63946;--sh:rgba(90,52,37,.16);color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+:root[data-theme="dark"]{--bg:#22120e;--ink:#ffe8d0;--card:#34201a;--sh:rgba(0,0,0,.45);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+body{font:600 17px/1.5 Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3,.logo,.btn,.chip{font-family:Fredoka,"Trebuchet MS",sans-serif;line-height:1.05}
+main>*,footer{position:relative;z-index:1}
+#pb{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:5px;background:var(--pink);transform:scaleX(0);transform-origin:0 50%;z-index:61}
+#spr{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.sp{position:absolute;width:7px;height:18px;border-radius:5px;opacity:.75;transform:translateY(calc(var(--sy,0)*var(--sp)*1px)) rotate(var(--r))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 14px;padding:9px 12px 9px 20px;background:var(--card);border-radius:99px;box-shadow:0 6px 0 var(--sh)}
+.logo{font-weight:700;font-size:25px;color:var(--pink)}.logo b{color:var(--ink)}
+nav{display:flex;align-items:center;gap:6px}nav a{color:inherit;text-decoration:none;margin:0 10px;font-weight:700}
+.btn{font-weight:700;font-size:16px;border:0;border-radius:99px;padding:12px 22px;background:var(--pink);color:#3a2118;box-shadow:0 5px 0 #d96a89;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d96a89}
+.btn.alt{background:var(--butter);box-shadow:0 5px 0 #d9a93a}
+.btn.sm{padding:9px 16px}#th{padding:9px 13px}
+#cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:13px;margin-left:6px}
+.pop{animation:pop .4s}@keyframes pop{40%{transform:scale(1.6)}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;min-height:84vh;padding:30px 6vw}
+.hero>.tx{position:relative;z-index:2}
+.tag{display:inline-block;background:var(--mint);color:#2a4a3c;padding:6px 14px;border-radius:99px;font:700 14px Fredoka,sans-serif;margin-bottom:16px;transform:rotate(-3deg)}
+h1{font-size:clamp(46px,8vw,104px);font-weight:700;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--pink);display:inline-block;animation:wig 3s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(-4deg) scale(1.06)}}
+.hero p{max-width:34ch;margin:18px 0 26px;font-size:20px}.hero .btn{margin:0 8px 10px 0}
+.blob{position:absolute;right:6vw;top:10vh;width:min(460px,72vw);aspect-ratio:1;background:var(--butter);opacity:.4;border-radius:58% 42% 62% 38%/45% 60% 40% 55%;animation:morph 9s ease-in-out infinite}
+@keyframes morph{50%{border-radius:42% 58% 38% 62%/55% 40% 60% 45%;transform:rotate(20deg)}}
+.cone{position:relative;z-index:2;width:min(400px,78vw);justify-self:center;cursor:pointer;overflow:visible;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(2deg)}}
+.dr{transform-box:fill-box;transform-origin:50% 100%;animation:drop 1s cubic-bezier(.3,1.7,.5,1) both;animation-delay:var(--d)}
+@keyframes drop{from{transform:translateY(-320px) scaleY(1.3);opacity:0}}
+.rib{background:var(--choc);color:#ffe8d0;transform:rotate(-2deg);margin:26px -3vw;padding:14px 0;overflow:hidden;white-space:nowrap;font:600 26px Fredoka,sans-serif}
+.rib div{display:inline-block;animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.build{height:460vh}
+.stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:70px 6vw 0}
+.cap small{font:700 15px Fredoka,sans-serif;color:var(--pink);letter-spacing:.12em;text-transform:uppercase}
+.cap h2{font-size:clamp(38px,6vw,84px);min-height:2.1em;margin:10px 0;animation:cp .5s}
+@keyframes cp{from{opacity:0;transform:translateY(24px) rotate(-2deg)}}
+.dots span{display:inline-block;width:12px;height:12px;margin-right:7px;border-radius:50%;background:var(--sh);transition:.3s}.dots .on{background:var(--pink);transform:scale(1.5)}
+.cup{width:min(400px,70vw);justify-self:center;overflow:visible}
+.st{opacity:0}#sauce{transform-box:fill-box;transform-origin:50% 0}
+#rain{opacity:0;transition:.4s}#rain.on{opacity:1}.rn{animation:fall 1.8s linear infinite;animation-delay:var(--d)}
+@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(210px) rotate(360deg)}}
+.sec{padding:70px 6vw}.sec h2{font-size:clamp(36px,5vw,64px);margin-bottom:6px}
+.chips{margin:20px 0 30px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:0;border-radius:99px;padding:10px 20px;font-size:16px;font-weight:600;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--sh);transition:.2s}.chip.on{background:var(--pink);color:#3a2118;transform:translateY(-2px) rotate(-2deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.rv{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.card{background:var(--card);border-radius:28px;padding:18px;box-shadow:0 8px 0 var(--sh)}
+.card.rv{transition-delay:calc(var(--i,0)*80ms)}
+.card.in:hover{transform:translateY(-8px) rotate(-1.5deg);transition-duration:.25s;transition-delay:0s}
+.card svg{width:100%;height:150px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.card:hover svg{transform:scale(1.14) rotate(7deg)}
+.card h3{font-size:22px;margin:8px 0 2px}.card p{font-size:15px;opacity:.75}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.add{width:42px;height:42px;border-radius:50%;border:0;background:var(--mint);color:#1f4a38;font:700 26px/1 Fredoka,sans-serif;cursor:pointer;box-shadow:0 4px 0 #52b78d;transition:.15s}.add:hover{transform:rotate(90deg) scale(1.1)}
+.roll{height:70vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:0 6vw}
+.roll h2{font-size:clamp(34px,7vw,92px);position:relative;z-index:2}.roll h2 span{color:var(--pink)}
+.ck1{position:absolute;left:0;bottom:4vh;width:160px;z-index:1}
+footer{background:var(--choc);color:#ffe8d0;text-align:center;padding:10px 6vw 50px;margin-top:40px}
+footer h2{font-size:48px;margin:20px 0 8px}footer p{opacity:.8}
+.wave{display:block;width:100%;height:60px;margin:-60px 0 0;position:relative;top:0}
+#dr{position:fixed;top:0;right:0;height:100%;width:min(390px,100%);background:var(--card);z-index:70;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.9,.2,1);padding:calc(24px + env(safe-area-inset-top,0px)) 22px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;box-shadow:-10px 0 40px var(--sh)}
+#dr.open{transform:none}#dr h2{font-size:34px;display:flex;justify-content:space-between}
+#lst{list-style:none;padding:0;margin:16px 0;flex:1;overflow:auto}
+#lst li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--sh)}
+#lst .em{display:block;border:0;opacity:.7}.q button{width:26px;height:26px;border-radius:50%;border:0;background:var(--butter);color:#3a2118;font-weight:700;cursor:pointer}.q{display:flex;gap:8px;align-items:center}
+.tot{display:flex;justify-content:space-between;font:700 24px Fredoka,sans-serif;margin-bottom:14px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,200%);background:var(--ink);color:var(--bg);padding:14px 24px;border-radius:99px;z-index:90;transition:.5s cubic-bezier(.3,1.5,.5,1);font-weight:700}#toast.on{transform:translate(-50%,0)}
+.b{position:fixed;width:7px;height:16px;border-radius:4px;pointer-events:none;z-index:90;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.w{display:inline-block;animation:up .9s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(var(--i)*.12s + .2s)}
+@keyframes up{from{opacity:0;transform:translateY(60px) rotate(8deg)}}
+.drips{position:absolute;left:0;top:0;width:100%;height:110px;fill:var(--pink);z-index:0;pointer-events:none}
+.dp{transform-box:fill-box;transform-origin:50% 0;animation:melt 3.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes melt{to{transform:scaleY(1.35)}}
+.fl{position:absolute;z-index:1;pointer-events:none;transform:translate(calc(var(--mx,0)*var(--k)*1px),calc(var(--my,0)*var(--k)*1px));transition:transform .25s}
+.fl svg{display:block;width:var(--s,90px);animation:fl 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes fl{50%{transform:translateY(-18px) rotate(10deg)}}
+.tw{position:absolute;z-index:1;color:var(--butter);font-size:34px;font-style:normal;animation:tw 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tw{50%{transform:scale(1.5) rotate(40deg);opacity:.4}}
+.bdg{position:absolute;z-index:3;right:20vw;bottom:6vh;width:112px;animation:spin 14s linear infinite}.bdg text{font:600 12px Fredoka,sans-serif;letter-spacing:1.8px;fill:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;padding:20px 6vw;text-align:center}.stats b{display:block;font:700 clamp(40px,6vw,72px) Fredoka,sans-serif;color:var(--pink)}
+.ph{position:relative;overflow:hidden;border-radius:22px;background:#ffe9d2;background:var(--b,color-mix(in srgb,var(--c,#ffd166) 24%,#fff))}
+
+.ph svg{position:relative;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.ph:hover svg{transform:scale(1.15) rotate(-6deg)}
+.ph figcaption{position:absolute;left:12px;bottom:10px;z-index:2;background:rgba(255,250,242,.92);color:#3a2118;padding:5px 12px;border-radius:99px;font:600 14px Fredoka,sans-serif;transform:translateY(160%);transition:.35s}.ph:hover figcaption{transform:none}
+@media(hover:none){.ph figcaption{transform:none}}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;grid-auto-flow:dense;gap:14px}.bento .ph{margin:0;border-radius:26px;box-shadow:0 7px 0 var(--sh)}.bento svg{width:100%;height:100%;padding:8px}
+.bento .ph:nth-child(1){grid-column:span 2;grid-row:span 2}.bento .ph:nth-child(4){grid-row:span 2}.bento .ph:nth-child(6){grid-column:span 2}
+.trk{position:relative;display:flex;margin-top:40px}.trk::before{content:"";position:absolute;left:12%;right:12%;top:34px;height:8px;border-radius:9px;background:var(--sh)}
+.fill{position:absolute;left:12%;top:34px;height:8px;border-radius:9px;background:var(--pink);width:0;transition:width 3.6s ease .5s}.trk.in .fill{width:76%}
+.stp{position:relative;flex:1;text-align:center}.stp i{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 10px;border-radius:50%;background:var(--card);box-shadow:0 5px 0 var(--sh);font-style:normal;font-size:30px;transform:scale(.6);transition:.5s cubic-bezier(.3,1.7,.5,1)}.trk.in .stp i{transform:none;background:var(--butter);transition-delay:var(--k)}
+.stp svg{width:34px;height:34px;fill:none;stroke:#3a2118;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.trk.in .stp svg{animation:wob .9s var(--k) both}
+@keyframes wob{0%{transform:scale(.3) rotate(-30deg)}60%{transform:scale(1.2) rotate(8deg)}}
+
+::selection{background:var(--pink);color:#3a2118}:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.sc-cue{position:absolute;left:50%;bottom:10px;z-index:3;width:26px;height:42px;border:3px solid var(--ink);border-radius:20px;transform:translateX(-50%);opacity:.6}.sc-cue i{position:absolute;left:50%;top:7px;width:5px;height:9px;margin-left:-2.5px;border-radius:4px;background:var(--pink);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{60%{transform:translateY(14px);opacity:0}}
+:root{--sf:0 10px 30px rgba(58,33,24,.09),0 0 0 1px rgba(58,33,24,.05)}:root[data-theme="dark"]{--sf:0 10px 30px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.07)}
+header,.card,.bento .ph,.chip,.stp i{box-shadow:var(--sf)}
+h2{letter-spacing:-.01em}
+nav a{position:relative}nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;border-radius:3px;background:var(--pink);transform:scaleX(0);transition:transform .25s}nav a:hover::after{transform:scaleX(1)}
+#bk{position:fixed;inset:0;background:rgba(58,33,24,.4);opacity:0;pointer-events:none;transition:opacity .35s;z-index:65}#dr.open+#bk{opacity:1;pointer-events:auto}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;text-align:left;max-width:1000px;margin:0 auto;padding-top:24px}.fg h3{font-size:18px;margin-bottom:10px;color:var(--butter)}.fg p,.fg a{margin:4px 0;font-size:16px}.fg a{display:block;color:inherit;text-decoration:none;opacity:.85}.fg a:hover{opacity:1;color:var(--pink)}.cr{max-width:1000px;margin:34px auto 0;padding-top:18px;border-top:1px solid rgba(255,232,208,.18);font-size:14px;opacity:.7}
+@media(max-width:760px){.fg{grid-template-columns:1fr;text-align:center}.logo{font-size:20px}header{padding:8px 8px 8px 16px}.btn.sm{padding:8px 12px}.sc-cue{display:none}.fl{display:none}.bdg{width:84px;right:4vw;bottom:2vh}.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}.stp i{width:54px;height:54px;font-size:24px}.trk::before,.fill{top:26px}.hero,.stick{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}nav a{display:none}.cup{order:-1;width:min(250px,56vw)}.stick{align-content:center;gap:0}.cap h2{min-height:2.2em}.blob{right:-10vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gl" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+<linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f1e6d8"/><stop offset="1" stop-color="#d9c9b6"/></linearGradient>
+<symbol id="pc" viewBox="0 0 100 100"><ellipse cx="50" cy="90" rx="36" ry="6" fill="#3a2118" opacity=".2"/><g fill="currentColor"><circle cx="14" cy="86" r="2.5"/><circle cx="24" cy="92" r="1.8"/><circle cx="84" cy="88" r="2.2"/></g><g mask="url(#bt)"><circle cx="50" cy="48" r="42" fill="currentColor"/><circle cx="50" cy="48" r="42" fill="url(#gl)"/><circle cx="50" cy="48" r="38" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="3"/><g fill="#3d2216"><ellipse cx="34" cy="31" rx="8" ry="5.5" transform="rotate(20 34 31)"/><ellipse cx="62" cy="50" rx="8" ry="5.5" transform="rotate(-30 62 50)"/><ellipse cx="37" cy="66" rx="7.5" ry="5"/><ellipse cx="68" cy="72" rx="6" ry="4" transform="rotate(40 68 72)"/><ellipse cx="21" cy="50" rx="5" ry="4"/><ellipse cx="54" cy="22" rx="5.5" ry="4"/></g><g fill="#fff" opacity=".35"><ellipse cx="32" cy="29" rx="3" ry="1.6"/><ellipse cx="60" cy="48" rx="3" ry="1.6"/><ellipse cx="35" cy="64" rx="3" ry="1.5"/></g></g></symbol>
+<symbol id="pu" viewBox="0 0 100 100"><ellipse cx="50" cy="93" rx="30" ry="5" fill="#3a2118" opacity=".2"/><rect x="60" y="0" width="9" height="34" rx="2" fill="#e8b36a" transform="rotate(16 64 17)"/><use href="#sc" x="20" y="10" width="60" height="37"/><ellipse cx="46" cy="28" rx="26" ry="17" fill="url(#gl)"/><path d="M24 44H76L68 90Q50 96 32 90Z" fill="url(#gc)" stroke="#3a2118" stroke-width="2.5" stroke-linejoin="round"/><path d="M27 58H73L71 66H29Z" fill="currentColor"/><path d="M28 48Q50 54 72 48" stroke="#5a3425" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="pd" viewBox="0 0 100 100"><ellipse cx="50" cy="86" rx="44" ry="8" fill="#fff" stroke="#3a2118" stroke-opacity=".25"/><ellipse cx="50" cy="88" rx="38" ry="5" fill="#3a2118" opacity=".15"/><rect x="16" y="58" width="68" height="24" rx="5" fill="currentColor"/><rect x="16" y="50" width="68" height="8" fill="#fff6e8"/><rect x="16" y="28" width="68" height="22" rx="5" fill="currentColor"/><rect x="16" y="28" width="68" height="54" rx="5" fill="url(#gl)"/><path d="M16 32Q50 14 84 32V38q-4 12-8 0-4 8-9 0-4 14-10 0-5 8-10 0-4 12-10 0-5 8-10 0-6 6-9 0Z" fill="#5a3425"/><circle cx="50" cy="19" r="6.5" fill="#e63946"/><circle cx="48" cy="17" r="2" fill="#fff" opacity=".6"/></symbol>
+<mask id="bt"><rect width="100" height="100" fill="#fff"/><circle cx="88" cy="24" r="13"/><circle cx="97" cy="44" r="11"/></mask>
+<symbol id="sc" viewBox="0 0 180 110"><path d="M0 92A90 90 0 0 1 180 92Z" fill="currentColor"/><g fill="currentColor"><circle cx="15" cy="94" r="16"/><circle cx="45" cy="94" r="16"/><circle cx="75" cy="94" r="16"/><circle cx="105" cy="94" r="16"/><circle cx="135" cy="94" r="16"/><circle cx="165" cy="94" r="16"/></g><ellipse cx="52" cy="38" rx="16" ry="8" fill="#fff" opacity=".35" transform="rotate(-30 52 38)"/><g fill="#fff"><rect x="86" y="26" width="6" height="14" rx="3" transform="rotate(30 89 33)"/><rect x="120" y="44" width="6" height="14" rx="3" transform="rotate(-40 123 51)"/><rect x="72" y="58" width="6" height="14" rx="3" transform="rotate(70 75 65)"/></g></symbol>
+<symbol id="ck" viewBox="0 0 100 100"><g mask="url(#bt)"><circle cx="50" cy="50" r="44" fill="currentColor"/><circle cx="50" cy="50" r="44" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="5"/><g fill="#4a2a1c"><ellipse cx="35" cy="32" rx="7" ry="5" transform="rotate(20 35 32)"/><ellipse cx="60" cy="52" rx="7" ry="5" transform="rotate(-30 60 52)"/><ellipse cx="38" cy="66" rx="7" ry="5"/><ellipse cx="68" cy="74" rx="6" ry="4" transform="rotate(40 68 74)"/><ellipse cx="24" cy="50" rx="5" ry="4"/><ellipse cx="55" cy="24" rx="5" ry="4"/></g></g></symbol>
+<symbol id="cu" viewBox="0 0 100 100"><use href="#sc" x="20" y="8" width="60" height="37"/><path d="M24 44H76L68 90Q50 96 32 90Z" fill="#fff" stroke="#3a2118" stroke-width="3" stroke-linejoin="round"/><path d="M27 58H73" stroke="currentColor" stroke-width="7"/></symbol>
+<symbol id="cs" viewBox="0 0 100 100"><rect x="14" y="58" width="72" height="26" rx="5" fill="currentColor"/><rect x="14" y="50" width="72" height="8" fill="#fff6e8"/><rect x="14" y="28" width="72" height="22" rx="5" fill="currentColor"/><path d="M14 32Q50 14 86 32V38q-4 12-8 0-4 8-9 0-4 14-10 0-5 8-10 0-4 12-10 0-5 8-10 0-6 6-9 0Z" fill="#5a3425"/><circle cx="50" cy="20" r="6" fill="#e63946"/></symbol>
+</defs></svg>
+<div id="pb"></div><div id="spr"></div>
+<header><a class="logo" href="#top" style="text-decoration:none">Sprinkle <b>&amp; Crumb</b></a>
+<nav><a href="#build">Sundae</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#track">Track</a><button class="btn sm alt" id="th" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="#3a2118" stroke="#3a2118" stroke-width="1.5" stroke-linejoin="round" style="display:block" aria-hidden="true"><path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/></svg></button><button class="btn sm" id="cb">Cart<span id="cnt">0</span></button></nav></header>
+<main id="top">
+<section class="hero"><div class="blob"></div><svg id="dp" class="drips" viewBox="0 0 1600 130" preserveAspectRatio="none" aria-hidden="true"><rect y="-5" width="1600" height="30"/></svg>
+<div class="fl" style="left:45%;top:9%;--k:34"><svg viewBox="0 0 100 100" style="color:#d9953f;--s:92px"><use href="#pc"/></svg></div>
+<div class="fl" style="left:41%;bottom:9%;--k:-26"><svg viewBox="0 0 100 100" style="color:#ff8fab;--s:104px;--d:-2s"><use href="#pu"/></svg></div>
+<div class="fl" style="right:3%;top:8%;--k:-40"><svg viewBox="0 0 100 100" style="color:#d64550;--s:88px;--d:-1s"><use href="#pd"/></svg></div>
+<i class="tw" style="left:8%;top:18%;--d:0s">✦</i><i class="tw" style="right:44%;bottom:24%;--d:.8s">✦</i><i class="tw" style="right:10%;bottom:30%;--d:1.4s">✦</i>
+<a class="sc-cue" href="#build" aria-label="Scroll down"><i></i></a>
+<div class="bdg"><svg viewBox="0 0 120 120"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#cp">fresh ★ baked daily ★ scooped cold ★ </textPath></text><use href="#pc" x="38" y="38" width="44" height="44" style="color:#e0a96d"/></svg></div>
+<div class="tx"><span class="tag">baked warm, scooped cold</span>
+<h1><span class="w" style="--i:0">Scoops,</span> <span class="w" style="--i:1">crumbs</span> <span class="w" style="--i:2">&amp;</span> <span class="w" style="--i:3"><em>everything</em></span> <span class="w" style="--i:4">cute.</span></h1>
+<p>Cookies with a bite already taken, ice cream stacked up high, desserts too pretty to eat. Almost.</p>
+<a class="btn" href="#menu">See the menu</a><a class="btn alt" href="#build">Build a sundae ↓</a></div>
+<svg class="cone" id="cone" viewBox="0 -14 300 454" aria-label="Ice cream cone with three scoops"><defs><pattern id="wf" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" stroke="#c98532" stroke-width="3"/></pattern></defs>
+<polygon points="68,225 232,225 150,432" fill="#f0b565"/><polygon points="68,225 232,225 150,432" fill="url(#wf)"/>
+<g class="dr" style="--d:.2s;color:var(--mint)"><use href="#sc" x="60" y="130" width="180" height="110"/></g>
+<g class="dr" style="--d:.5s;color:var(--pink)"><use href="#sc" x="75" y="78" width="150" height="92"/></g>
+<g class="dr" style="--d:.8s;color:var(--butter)"><use href="#sc" x="92" y="34" width="116" height="71"/></g>
+<g class="dr" style="--d:1.1s"><circle cx="150" cy="24" r="12" fill="var(--red)"/><path d="M150 12Q156 -2 168 -6" stroke="#3a7d44" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg></section>
+<div class="rib"><div id="mq"></div></div>
+<section class="stats"><div class="rv"><b data-c="12">0</b>sweet favourites</div><div class="rv"><b data-c="30">0</b>min delivery</div><div class="rv"><b data-c="100">0</b>% bitten cookies</div><div class="rv"><b data-c="5">0</b>star vibes</div></section>
+<section class="build" id="build"><div class="stick"><div class="cap"><small>Scroll to build</small><h2 id="cap">A glass, a spoon, a plan.</h2><div class="dots" id="dots"></div></div>
+<svg class="cup" viewBox="0 -24 300 424" aria-label="A sundae building itself"><defs><clipPath id="cc"><path d="M20 -30H280V200H250Q250 330 150 330Q50 330 50 200H20Z"/></clipPath></defs>
+<path d="M50 200Q50 330 150 330Q250 330 250 200Z" fill="rgba(255,255,255,.28)"/>
+<g clip-path="url(#cc)"><g id="s1" class="st" style="color:var(--pink)"><use href="#sc" x="60" y="140" width="180" height="110"/></g></g>
+<g id="s2" class="st" style="color:var(--butter)"><use href="#sc" x="78" y="86" width="144" height="88"/></g>
+<g id="s3" class="st" style="color:var(--mint)"><use href="#sc" x="96" y="44" width="108" height="66"/></g>
+<path id="sauce" class="st" d="M104 70Q150 36 196 70V80Q192 104 186 80Q182 70 176 82Q172 112 164 82Q158 74 150 84Q144 100 138 82Q130 72 124 84Q118 108 112 82Q106 76 104 80Z" fill="var(--choc)"/>
+<g id="cream" class="st"><ellipse cx="150" cy="50" rx="30" ry="11" fill="#fff"/><ellipse cx="150" cy="38" rx="21" ry="9" fill="#fff"/><ellipse cx="150" cy="28" rx="11" ry="7" fill="#fff"/></g>
+<g id="cherry" class="st"><circle cx="150" cy="12" r="11" fill="var(--red)"/><path d="M150 2Q155 -12 166 -16" stroke="#3a7d44" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="rain"></g>
+<g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"><path d="M50 200Q50 330 150 330Q250 330 250 200"/><ellipse cx="150" cy="200" rx="100" ry="9"/><rect x="140" y="328" width="20" height="44" rx="6" fill="rgba(255,255,255,.4)"/><ellipse cx="150" cy="378" rx="62" ry="12" fill="rgba(255,255,255,.4)"/></g>
+<path d="M72 215Q78 290 120 312" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/></svg></div></section>
+<section class="sec" id="menu"><h2 class="rv">Today’s sweet list</h2><p class="rv">Every cookie has one bite missing. Quality control, obviously.</p>
+<div class="chips"><button class="chip on" data-f="*">All</button><button class="chip" data-f="c">Cookies</button><button class="chip" data-f="s">Scoops</button><button class="chip" data-f="d">Desserts</button></div>
+<div class="grid" id="grid"></div></section>
+<section class="sec" id="gallery"><h2 class="rv">Fresh out the oven</h2><p class="rv">A peek at what’s on the counter today.</p><div class="bento" id="bento" style="margin-top:26px"></div></section>
+<section class="sec" id="track"><h2 class="rv">Track your treats</h2><p class="rv">From oven to your door, every step in view.</p>
+<div class="trk rv"><div class="fill"></div><div class="stp" style="--k:.5s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z" fill="#e0a96d"/><path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01" stroke-width="2.4"/></svg></i>Baking</div><div class="stp" style="--k:1.3s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" fill="#9be7c8"/><rect x="3" y="8" width="18" height="4" rx="1" fill="#ff8fab"/><path d="M12 8v13M12 8H7.5a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8zM12 8h4.5a2.5 2.5 0 1 0 0-5C13 3 12 8 12 8z"/></svg></i>Boxed</div><div class="stp" style="--k:2.1s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="9" height="7" rx="1.6" fill="#ff8fab"/><path d="M4 13.5h14M6 13.5v2M16.5 6.5h2.6M17.8 6.5 19 18"/><circle cx="6" cy="18" r="2.7" fill="#fff"/><circle cx="19" cy="18" r="2.7" fill="#fff"/></svg></i>On the way</div><div class="stp" style="--k:2.9s"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9.5" fill="#fff"/><path d="M2.8 11.2 12 3l9.2 8.2z" fill="#ff8fab"/><rect x="9.5" y="14" width="5" height="7" rx="1" fill="#9be7c8"/></svg></i>Delivered</div></div></section>
+<section class="roll" id="roll"><h2 class="rv">Warm. Gooey. <span>Gone in sixty seconds.</span></h2>
+<svg class="ck1" id="ck1" viewBox="0 0 100 100" style="color:#d9953f"><use href="#pc"/></svg></section>
+</main>
+<footer><svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40Q90 0 180 40T360 40T540 40T720 40T900 40T1080 40T1260 40T1440 40V80H0Z" fill="var(--choc)"/></svg>
+<div class="fg"><div><div class="logo" style="font-size:30px">Sprinkle <b style="color:#ffe8d0">&amp; Crumb</b></div><p>Cookies baked warm, ice cream scooped cold, desserts made to be shared.</p></div><div><h3>Explore</h3><a href="#build">Sundae builder</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#track">Track an order</a></div><div><h3>Visit</h3><p>Karachi, Pakistan</p><p>Open daily, noon to midnight</p><p>Delivery or pickup</p></div></div><div class="cr">© 2026 Sprinkle &amp; Crumb. A demo storefront.</div></footer>
+<aside id="dr" aria-label="Cart"><h2>Your box <button class="btn sm" id="cx">✕</button></h2><ul id="lst"></ul><div class="tot"><span>Total</span><span id="tot">Rs 0</span></div><button class="btn" id="ord">Place order</button></aside>
+<div id="bk"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=(a,b)=>a+Math.random()*(b-a),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const cols=['#ff8fab','#7fdcb6','#ffd166','#ff7b54','#9ad0ff','#c8a2ff'];
+for(let i=0;i<46;i++){const s=document.createElement('i');s.className='sp';s.style.cssText=`left:${R(0,100)}%;top:${R(0,100)}%;background:${cols[i%6]};--r:${R(0,180)}deg;--sp:${R(-.25,.25)}`;$('#spr').append(s)}
+const fl='★ Mango kulfi ★ Biscoff crumble ★ Pistachio dream ★ Double fudge ★ Rose falooda ★ Lotus brownie ';$('#mq').textContent=fl+fl+fl+fl;
+const M=[['c','Classic Chip',350,'#d9953f','Gooey centre, sea salt'],['c','Double Fudge',420,'#7a4a2e','Chocolate on chocolate'],['c','Biscoff Crumble',450,'#e0a96d','Caramel spice, crunchy top'],['c','Strawberry Cloud',400,'#ffb3c6','Pink, soft, white choc chunks'],
+['s','Mango Kulfi',380,'#ffc94d','Cardamom, slowly churned'],['s','Pistachio Dream',420,'#a8d96a','Roasted nuts, green swirl'],['s','Rose Falooda',450,'#ff8fab','Vermicelli, basil seeds'],['s','Dark Fudge',400,'#7b4a37','Bittersweet and deep'],
+['d','Red Velvet Slice',550,'#d64550','Cream cheese frosting'],['d','Lotus Brownie',480,'#6b3e2e','Fudgy, biscoff drizzle'],['d','Mini Cheesecake',520,'#ffd9a0','Berry compote on top'],['d','Matcha Mousse',500,'#9dd9a3','Light, earthy, cloudy']];
+const ic={c:'pc',s:'pu',d:'pd'};
+$('#grid').innerHTML=M.map(([t,n,p,c,d],i)=>`<article class="card rv" data-t="${t}" style="--i:${i%4}"><div class="ph" style="--c:${c}"><svg viewBox="0 0 100 100" style="color:${c}"><use href="#${ic[t]}"/></svg></div><h3>${n}</h3><p>${d}</p><div class="row"><b>Rs ${p}</b><button class="add" data-n="${n}" data-p="${p}" aria-label="Add ${n}">+</button></div></article>`).join('');
+const G=[['pc','#d9953f','#ffd9a8','Fresh from the oven'],['pu','#ff8fab','#ffe0ea','Strawberry swirl'],['pd','#d64550','#ffd9d9','Red velvet'],['pc','#7a4a2e','#e8d3c1','Double fudge'],['pu','#7fdcb6','#d6f5e8','Pistachio'],['pd','#9dd9a3','#e1f5e2','Matcha mousse'],['pc','#ffb3c6','#ffe5ed','Strawberry cloud']];
+$('#bento').innerHTML=G.map(([s,c,b,t])=>`<figure class="ph rv" style="--c:${c};--b:${b}"><svg viewBox="0 0 100 100" style="color:${c}"><use href="#${s}"/></svg><figcaption>${t}</figcaption></figure>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach(el=>io.observe(el));
+$$('.chip').forEach(b=>b.onclick=()=>{$$('.chip').forEach(x=>x.classList.toggle('on',x==b));$$('.card').forEach(c=>c.hidden=b.dataset.f!='*'&&c.dataset.t!=b.dataset.f)});
+const burst=(x,y)=>{for(let i=0;i<14;i++){const s=document.createElement('i');s.className='b';s.style.cssText=`left:${x}px;top:${y}px;background:${cols[i%6]};--dx:${R(-90,90)}px;--dy:${R(-120,60)}px`;document.body.append(s);setTimeout(()=>s.remove(),900)}};
+$('#cone').onclick=e=>burst(e.clientX,e.clientY);
+const dg=$('#dp');for(let i=0;i<16;i++){const w=R(14,30),h=R(30,95),x=i*100-20+R(0,40);dg.insertAdjacentHTML('beforeend',`<g class="dp" style="--d:${-R(0,4)}s"><rect x="${x}" y="-5" width="${w}" height="${h}" rx="${w/2}"/></g>`)}
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const n=+e.target.dataset.c,t0=performance.now(),f=x=>{const k=cl((x-t0)/1600);e.target.textContent=Math.round(eo(k)*n);k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}));$$('[data-c]').forEach(e=>co.observe(e));
+const hr=$('.hero');let lt=0;addEventListener('mousemove',e=>{hr.style.setProperty('--mx',(e.clientX/innerWidth-.5)*2);hr.style.setProperty('--my',(e.clientY/innerHeight-.5)*2);const n=performance.now();if(n-lt<60)return;lt=n;const s=document.createElement('i');s.className='b';s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${cols[n%6|0]};width:5px;height:12px;--dx:${R(-20,20)}px;--dy:${R(20,60)}px;animation-duration:.7s`;document.body.append(s);setTimeout(()=>s.remove(),700)});
+const C={},toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2400)};
+const rc=()=>{let n=0,t=0;$('#lst').innerHTML=Object.keys(C).map(x=>{const{p,q}=C[x];n+=q;t+=p*q;return`<li><span>${x}</span><span class="q"><button data-d="-1" data-n="${x}">−</button>${q}<button data-d="1" data-n="${x}">+</button></span><b>Rs ${p*q}</b></li>`}).join('')||'<li class="em">Your box is empty. Go get something sweet!</li>';const c=$('#cnt');c.textContent=n;$('#tot').textContent='Rs '+t;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')};
+document.addEventListener('click',e=>{const a=e.target.closest('.add'),d=e.target.closest('[data-d]');
+if(a){const n=a.dataset.n;(C[n]=C[n]||{p:+a.dataset.p,q:0}).q++;rc();const r=a.getBoundingClientRect();burst(r.left+21,r.top+21)}
+if(d){const n=d.dataset.n;C[n].q+=+d.dataset.d;if(C[n].q<1)delete C[n];rc()}});
+$('#cb').onclick=()=>$('#dr').classList.add('open');$('#cx').onclick=()=>$('#dr').classList.remove('open');$('#bk').onclick=()=>$('#dr').classList.remove('open');addEventListener('keydown',e=>{if(e.key=='Escape')$('#dr').classList.remove('open')});
+$('#ord').onclick=()=>{if(!Object.keys(C).length)return toast('Add something sweet first!');for(const k in C)delete C[k];rc();$('#dr').classList.remove('open');toast('Order placed! Your sweet things are on the way.')};
+
+$('#th').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme=='dark'?'light':'dark'};
+const S=[['s1',.1,.26],['s2',.28,.44],['s3',.46,.6],['sauce',.62,.74],['cream',.76,.86],['cherry',.88,.96]],E=S.map(s=>$('#'+s[0]));
+const caps=['A glass, a spoon, a plan.','Strawberry, obviously.','Vanilla cloud.','Mint, for the plot twist.','Hot fudge, slow pour.','A swoosh of whipped cream.','Cherry on top. Sprinkles!'];
+const eb=t=>{t-=1;return 1+2.7*t*t*t+1.7*t*t},eo=t=>1-(1-t)**3;
+$('#dots').innerHTML=caps.map(()=>'<span></span>').join('');const dots=$$('#dots span');
+const rain=$('#rain');for(let i=0;i<18;i++){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',R(70,230));r.setAttribute('y',R(-10,40));r.setAttribute('width',6);r.setAttribute('height',14);r.setAttribute('rx',3);r.setAttribute('fill',cols[i%6]);r.setAttribute('class','rn');r.style.setProperty('--d',-R(0,1.8)+'s');rain.append(r)}
+let last=-1,tk=0;
+const upd=()=>{tk=0;const sy=scrollY,vh=innerHeight,root=document.documentElement;
+$('#spr').style.setProperty('--sy',sy);$('#pb').style.transform=`scaleX(${cl(sy/(document.body.scrollHeight-vh))})`;
+const r=$('#build').getBoundingClientRect(),p=cl(-r.top/(r.height-vh));
+S.forEach(([id,a,b],i)=>{const t=cl((p-a)/(b-a)),e=E[i];e.style.opacity=cl(t*5);e.style.transform=id=='sauce'?`scaleY(${eo(t)})`:`translateY(${(1-eb(t))*-300}px)`});
+const idx=S.filter(s=>p>s[1]).length;if(idx!==last){last=idx;const c=$('#cap');c.style.animation='none';void c.offsetWidth;c.style.animation='';c.textContent=caps[idx];dots.forEach((d,i)=>d.classList.toggle('on',i<=idx))}
+rain.classList.toggle('on',p>.96);
+const rl=$('#roll').getBoundingClientRect(),q=cl((vh-rl.top)/(vh+rl.height));
+$('#ck1').style.transform=`translateX(${q*(innerWidth+320)-160}px) rotate(${q*1080}deg)`};
+addEventListener('scroll',()=>{tk||(tk=requestAnimationFrame(upd))},{passive:true});addEventListener('resize',upd);upd();rc();
+</script></body></html>
